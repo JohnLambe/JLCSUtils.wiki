@@ -75,16 +75,31 @@ You can register one or more providers that implement an interface that takes a 
 
 A few implementing classes are provided (some of these are still in development):
 - Get values from a Registry key
-- Get values from Windows environment variables key
+- Get values from Windows environment variables
+- Get values from command line arguments
 - Read values from a configuration file (XML or INI) (Not implemented yet)
 - Get values from a dictionary
-- Read properties of an object
-- Get values from command line arguments
+- Read properties of an object (where the property name is the configuration key)
 
+A chain of these can be used, so for example, configuration values could be read from a file, but with command-line parameters (where present) overriding it.
 
 ## Automatic Registration
 Attributes are provided for automatic registration of types and instances.
 
+e.g.  
+To register a type to be returned when `IRegisteredInterface` is needed:
+
+    [DiRegisterType(ForType = typeof(IRegisteredInterface))]
+    public class ToBeRegisteredByType : IRegisteredInterface
+    {
+    }
+
+To register a class to be created for the key (specified in the _Inject_ attribute) "RegisteredByName":
+
+    [DiRegisterInstance(Name = "RegisteredByName")]
+    public class ToHaveRegisteredInstance
+    {
+    }
 
 ## Restricted Interfaces of the Container
 Sometimes classes other than the container setup may need access to the DI container. Generally this should only be done for some sort of extension of the DI framework, such as custom injection logic for some types of classes (e.g. a factory for presenters in an MVP framework, that populates some constructor parameters according to the context and others by general dependency injection).
