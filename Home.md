@@ -28,16 +28,31 @@ A lookup key can be provided, that is resolved to a value. e.g.
 
 When the key is the same as the property name, it can be specified like this:
 
-        [Inject("Key")]
+        [Inject(InjectAttribute.CodeName)]
+        public string InjectedProperty { get; set; }
+
+The above is equivalent to:
+
+        [Inject("InjectedProperty")]
         public string InjectedProperty { get; set; }
 
 Primitive types are supported when a key is provided. (They generally wouldn't be useful if resolving only by type).
 
 When no key is provided, the value is resolved by type only.
 
+This is not yet, but will soon be, supported for constructor parameters (using the same attribute, and with the ability to use the parameter name as the key).
 
-This is not yet, but will soon be, supported for constructor parameters (using the same attribute, and with the ability to use the parameter name as the key):
+### Optional dependencies
+By default, an exception is thrown if a value cannot be resolved for a property.
 
+A property can be made optional (i.e. its value is not set if it cannot be resolved) like this:
+
+        [Inject("Key", Required = false)]
+        public string InjectedProperty { get; set; } = "Default value";
+
+(It is not set to null, so in this example, it would have the value "Default value" if not resolved.)
+
+Using optional dependencies can be a bad practice. This is recommended only for [convention over configuration](https://en.wikipedia.org/wiki/Convention_over_configuration) configuration of settings.
 
 ### Providers to look up values by key
 
@@ -59,14 +74,45 @@ You can register one or more providers that implement an interface that takes a 
     }
 
 A few implementing classes are provided (some of these are still in development):
-
-    - Get values from a Registry key
-    - Get values from Windows environment variables key
-    - Read values from a configuration file (XML or INI) (Not implemented yet)
-    - Get values from a dictionary
-    - Read properties of an object
-    - Get values from command line arguments
+- Get values from a Registry key
+- Get values from Windows environment variables key
+- Read values from a configuration file (XML or INI) (Not implemented yet)
+- Get values from a dictionary
+- Read properties of an object
+- Get values from command line arguments
 
 
 ## Automatic Registration
+Attributes are provided for automatic registration of types and instances.
+
+
+## Restricted Interfaces of the Container
+
+
+## Chainable Contexts (in development)
+It will support creation of a context with a _parent_ context, such that it delegates to the _parent_ context for anything that it cannot resolve.
+
+## Event Handler Injection
+Events can be attributed to indicate that handlers should be injected:
+
+        public delegate void MyDelegate(int param1, string param2);
+
+        [Inject]
+        public event MyDelegate MyEvent;
+
+The above event would be injected with a handler that calls the _Execute_ method of this:
+
+    [AutoEventHandler(typeof(MyDelegate))]
+    public class TestEventHandler
+    {
+        public void Execute(int param1, string param2)
+        {
+        }
+    }
+
+The handlers can be registered by scanning assemblies. The class is registered as a singleton.
+
+The _AutoEventHandler_ attribute specifies the delegate to be handled, and the parameters of the _Execute_ method match its parameters. An optional parameter can specify the order in which handlers of the same event fire.
+
+Later versions may provide the ability to directly register a delegate with the container, to support different lifestyles, and support _Execute_ methods that don't take all of the parameters, and/or have parameters injected from the DI container.
 
