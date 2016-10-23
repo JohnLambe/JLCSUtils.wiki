@@ -1,4 +1,3 @@
-# SimpleInjector Extensions
 
 A .NET assembly that provides extensions for the open source dependency injection framework, SimpleInjector.
 
