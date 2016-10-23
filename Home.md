@@ -87,7 +87,48 @@ Attributes are provided for automatic registration of types and instances.
 
 
 ## Restricted Interfaces of the Container
+Sometimes classes other than the container setup may need access to the DI container. Generally this should only be done for some sort of extension of the DI framework, such as custom injection logic for some types of classes (e.g. a factory for presenters in an MVP framework, that populates some constructor parameters according to the context and others by general dependency injection).
 
+Such classes generally shouldn't have access to all methods of the container, so interfaces providing limited functionality are provided.
+
+A later version may provide the ability to register items and restrict what they can be injected into. (Injection of these interfaces could be restricted to classes in a certain namespace, for example).
+
+    /// <summary>
+    /// Abstraction of DI container,
+    /// for use by consumers that only resolve items (get instances from the DI container).
+    /// </summary>
+    public interface IDiResolver
+    {
+        /// <summary>
+        /// Get an instance of `serviceType` from the DI container.
+        /// </summary>
+        /// <typeparam name="T">Type to cast the result to (it may be any type that `serviceType` can be cast to).</typeparam>
+        /// <param name="serviceType"></param>
+        /// <returns></returns>
+        T GetInstance<T>(Type serviceType);
+
+        /// <summary>
+        /// Return the implementation type to be returned for a given service type.
+        /// </summary>
+        /// <param name="serviceType"></param>
+        /// <returns></returns>
+        Type ResolveType(Type serviceType);
+
+        /// <summary>
+        /// Run property (and/or method) injection on a given instance.
+        /// </summary>
+        /// <returns><paramref name="instance"/></returns>
+        /// <param name="instance"></param>
+        T BuildUp<T>(T instance);
+    }
+
+    /// <summary>
+    /// Provides the ability to register types with the DI container.
+    /// </summary>
+    public interface IDiTypeRegistrar
+    {
+        void RegisterType(Type serviceType, Type implementationType);
+    }
 
 ## Chainable Contexts (in development)
 It will support creation of a context with a _parent_ context, such that it delegates to the _parent_ context for anything that it cannot resolve.
@@ -112,7 +153,9 @@ The above event would be injected with a handler that calls the _Execute_ method
 
 The handlers can be registered by scanning assemblies. The class is registered as a singleton.
 
-The _AutoEventHandler_ attribute specifies the delegate to be handled, and the parameters of the _Execute_ method match its parameters. An optional parameter can specify the order in which handlers of the same event fire.
+The _AutoEventHandler_ attribute specifies the delegate to be handled, and the parameters of the _Execute_ method match its parameters. An optional parameter (_Priority_) of the attribute can specify the order in which handlers of the same event fire.
 
-Later versions may provide the ability to directly register a delegate with the container, to support different lifestyles, and support _Execute_ methods that don't take all of the parameters, and/or have parameters injected from the DI container.
+This registers the handler for all events of the given delegate type. A later version will provide the ability to filter by a key specified in the _Inject_ attribute on the event.
+
+Later versions may provide the ability to directly register a delegate with the container, to support different lifestyles, and support _Execute_ methods that don't take all of the parameters and/or have parameters injected from the DI container.
 
