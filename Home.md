@@ -148,6 +148,18 @@ A later version may provide the ability to register items and restrict what they
 ## Chainable Contexts (in development)
 It will support creation of a context with a _parent_ context, such that it delegates to the _parent_ context for anything that it cannot resolve.
 
+This is implemented by a subclass of the Container, `ChainableContext`, with the additional method:
+
+        /// <summary>
+        /// Create a child context of this one.
+        /// </summary>
+        /// <returns></returns>
+        public virtual ChainableContext CreateChildContext();
+
+Items can then be registered with the child context (until a call to resolve something is done on that context), and items that can be resolved from the parent context (the one that the new one was created from) can also be resolved by the child context.
+
+Child contexts can be used for local sections of a system, or for each thread in a multi-threaded system (with the parent context having only thread-safe items).
+
 ## Event Handler Injection
 Events can be attributed to indicate that handlers should be injected:
 
