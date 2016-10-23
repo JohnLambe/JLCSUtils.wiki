@@ -186,3 +186,45 @@ This registers the handler for all events of the given delegate type. A later ve
 
 Later versions may provide the ability to directly register a delegate with the container, to support different lifestyles, and support _Execute_ methods that don't take all of the parameters and/or have parameters injected from the DI container.
 
+
+## Factory Creation
+When a factory would just call a constructor with the same parameters as the factory method, the developer shouldn't have to write the factory.
+
+Given the following class:
+
+    public class ClassToBeCreatedByFactory
+    {
+        public ClassToBeCreatedByFactory(int param)
+        {
+            // ...
+        }
+
+        // ...
+    }
+
+You can take a dependency on `IFactory<ClassToBeCreatedByFactory,int>` (the type arguments are the type created by the factory and the parameter to its constructor), where IFactory is an interface for a factory (which creates the type given by its first generic parameter, by calling a constructor whose arguments match the rest of the generic parameters), and the framework will create an instance of a generic factory that implements it.
+
+The generic factory interface is (with other versions for 0 to 5 parameters to the constructor):
+
+    public interface IFactory<TInterface, TParam>
+        where TInterface : class
+    {
+        TInterface Create(TParam param);
+    }
+
+You can use it like this:
+
+    public class ClassThatNeedsFactory
+    {
+        public ClassThatNeedsFactory(IFactory<ClassToBeCreatedByFactory,int> factory)
+        {
+            TheFactory = factory;
+        }
+
+        public ClassToBeCreatedByFactory UseFactory(int param)
+        {
+            return TheFactory.Create(param);
+        }
+
+        public readonly IFactory<ClassToBeCreatedByFactory,int> TheFactory;
+    }
