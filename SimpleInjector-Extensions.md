@@ -52,9 +52,16 @@ A property can be made optional (i.e. its value is not set if it cannot be resol
         [Inject("Key", Required = false)]
         public string InjectedProperty { get; set; } = "Default value";
 
-(It is not set to null, so in this example, it would have the value "Default value" if not resolved.)
+(In this example, it would have the value "Default value" if not resolved.)
 
 Using optional dependencies can be a bad practice. This is recommended only for [convention over configuration](https://en.wikipedia.org/wiki/Convention_over_configuration) configuration of settings.
+
+When a key resolves to an object, one can also access properties of it using a ".", e.g.
+
+        [Inject("LoggedInUser.Name")]
+        public string UserName { get; set; };
+
+So the consumer can avoid depending on a whole object when only one property of it is needed.
 
 ### Providers to look up values by key
 
