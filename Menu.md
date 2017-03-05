@@ -1,6 +1,12 @@
+The WinForms implementation of the menu is not written yet. It currently just builds the model.
+
 
 The menu system provides the ability to define a menu structure and register items into it, using attributes.
 Invoking a menu item in the user interface invokes a handler on an attributed class (or instantiated a presenter).
+
+The core framework builds a tree structure to represent the menu. This structure can be consumed by a menu user interface.
+Items in this model have delegates for invoking the menu items.
+
 
 ### Creating a menu structure
 
@@ -35,7 +41,7 @@ Creates a sub-menu within this '#Menu1'.
 
 This is simple handler for a menu item in the sub-menu created above:
 
-    [MenuItem("#SubMenu", "NonPresenterMenuItem", Order = 2000)]
+    [MenuItem("#SubMenu", "Non-Presenter Menu Item", Order = 2000)]
     public class NonPresenterMenuItem
     {
         public static bool MenuExecute()
@@ -45,10 +51,31 @@ This is simple handler for a menu item in the sub-menu created above:
         }
     }
 
+The first parameter is the menu that this item is added to.
+The second parameter is the displayed name. The ID of a menu item is optional (not supplied here).
+
+See the documentation comment in _MenuItemAttribute_ for all the properties.
+
 Invoking the menu item gets an instance of this class from the dependency injection container and invokes the _MenuExecute_ method.
 
 
+A presenter can also be registered.
+e.g.
 
+    [MenuItem("#SubMenu", "Presenter Menu Item", Order = 1500)]
+    public class PresenterInMenu : IPresenter
+    {
+        public object Show()
+        {
+            Console.Out.WriteLine("PresenterInMenu invoked");
+            return "PresenterInMenu";
+        }
+    }
+
+This will appear before the first item (because its _Order_ value is lower).
+Invoking the menu item will cause the presenter to be created by the MVP framework in the usual way, and shown non-modally.
+
+<!--
     [AttributeUsage(AttributeTargets.Class, AllowMultiple=true, Inherited=false)]
     public abstract class MenuAttributeBase : Attribute
     {
@@ -118,3 +145,4 @@ Invoking the menu item gets an instance of this class from the dependency inject
         /// </summary>
         public virtual string Filter { get; set; }
     }
+-->
