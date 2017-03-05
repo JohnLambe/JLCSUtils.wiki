@@ -5,4 +5,6 @@ It provides a set of abstractions that are independent of a user interface syste
 
 - [[Set up Presenter and View|Set up Presenter and View]]
 
+- [[Registering a Presenter for an Action|Presenter for Action]]
+
 - [[Menu Configuration|Menu]]
