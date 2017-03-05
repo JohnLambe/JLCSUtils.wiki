@@ -1,8 +1,28 @@
 ### Create the classes and interfaces
 
+#### Model
+
+#### Presenter
+Create an interface for the new Presenter, which inherits the _IPresenter_ or a an interface derived from it. Use _IWindowPresenter_ if the Presenter can be shown like a window.
+
+
+Create a Presenter class.
+The simplest way to do so is to subclass one of the provided base classes. Use PresenterWindow if the 
+
+The Presenter class, should have the attribute _PresenterAttribute_ .
+
+#### View
+Create an interface for the new View, which inherits the _IView_ or a an interface derived from it. Use _IWindowView_ if the View is a window (rather than a panel, for example).
+
+
+Create a View class.
+The simplest way to do so is to subclass one of the provided base classes. Use WindowViewBase if the View is a window.
+
 
 ### Binding controls
 
+Each control in the View can specify the name of a property in the model that is bound to that control.
+With the _GeneralControlBinder_ (default), the property name is specified in the _Tag_ property of the control. The _Tag_ value is a string containing the property name in square brackets.
 
 ### Forcing refresh
 Changes made to Model properties by bound controls in the View automatically update the model, but changes made by the presenter do NOT cause the View to be updated automatically.
