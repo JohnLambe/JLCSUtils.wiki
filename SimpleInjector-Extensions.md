@@ -1,7 +1,9 @@
 
 A .NET assembly that provides extensions for the open source dependency injection framework, SimpleInjector.
 
-The project is _DiExtension_ in this repository.
+This project is not part of SimpleInjector and is not endorsed by or associated with its developers.
+
+This is the project is _DiExtension_ in this repository.
 
 ## Property Injection
 
