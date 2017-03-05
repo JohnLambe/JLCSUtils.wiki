@@ -8,3 +8,5 @@ It provides a set of abstractions that are independent of a user interface syste
 - [[Registering a Presenter for an Action|Presenter for Action]]
 
 - [[Menu Configuration|Menu]]
+
+- [[Message Dialog|Message Dialog]]
