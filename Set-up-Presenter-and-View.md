@@ -55,15 +55,32 @@ The second parameter is the model. The _MvpParamAttribute_ flags this to be prov
 
 The remaining parameters are injected from the DI container (because the don't have _MvpParamAttribute_ ). The next parameter, _binderFactory_, is passed to the base class constructor (where it is used to bind the controls).
 
-The last parameter is a service used by this class (not needed by the base class), and is stored in a property.
+The last parameter is a service used by this class (not needed by the base class), and is stored in a property of this class (this is typically a private/protected property or readonly field).
 
 
 #### View
 Create an interface for the new View, which inherits the _IView_ or a an interface derived from it. Use _IWindowView_ if the View is a window (rather than a panel, for example).
 
+    public interface IEditContactView : IWindowView
+    {
+    }
+
+This one doesn't add any members to the base interface.
+This is the interface used by the Presenter to access the View, so some Views would have methods for actions not handled automatically by binding.
 
 Create a View class.
 The simplest way to do so is to subclass one of the provided base classes. Use WindowViewBase if the View is a window.
+
+Create a UserControl in the Form Designer, add _ViewAttribute_ , change the base class, and declare it to implement the interface (which is implemented by the base class).
+
+    [View]
+    public partial class EditContactView : WindowViewBase, IEditContactView
+    {
+        public EditContactView()
+        {
+            InitializeComponent();
+        }
+    }
 
 
 ### Binding controls
