@@ -19,7 +19,7 @@ For this example, we'll use this class as the model:
 
 
 #### Presenter
-Create an interface for the new Presenter, which inherits the _IPresenter_ or a an interface derived from it. Use _IWindowPresenter_ if the Presenter can be shown like a window.
+Create an interface for the new Presenter, which inherits _IPresenter_ or an interface derived from it. Use _IWindowPresenter_ if the Presenter can be shown like a window.
 
 For this example, we use the following:
 
