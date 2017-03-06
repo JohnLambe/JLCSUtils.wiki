@@ -1,7 +1,7 @@
 
 A .NET assembly that provides extensions for the open source dependency injection framework, SimpleInjector.
 
-This project is not part of SimpleInjector and is not endorsed by or associated with its developers.
+**This project is not part of SimpleInjector and is not endorsed by or associated with its developers.**
 
 This is the project is _DiExtension_ in this repository.
 
