@@ -59,6 +59,8 @@ The last parameter is a service used by this class (not needed by the base class
 
 
 #### View
+By default, the Presenter is mapped to the View by changing "Presenter" at the end of the Presenter's interface to "View", and getting the class registered for that interface from the DI container.
+
 Create an interface for the new View, which inherits the _IView_ or a an interface derived from it. Use _IWindowView_ if the View is a window (rather than a panel, for example).
 
     public interface IEditContactView : IWindowView
