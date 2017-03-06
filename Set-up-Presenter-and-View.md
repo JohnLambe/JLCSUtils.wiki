@@ -82,6 +82,7 @@ Create a UserControl in the Form Designer, add _ViewAttribute_ , change the base
         }
     }
 
+_ViewAttribute_ causes the View to be registered with the DI container, similarly to _PresenterAttribute_ .
 
 ### Binding controls
 
