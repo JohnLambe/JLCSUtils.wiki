@@ -1,15 +1,62 @@
 ### Create the classes and interfaces
 
 #### Model
+Choose or create a class for the model.
+The model is accessible by both the Presenter and View.
+
+For this example, we'll use this class as the model:
+
+    public class Contact  // could also be called ContactModel
+    {
+        public int Id { get; set; }
+
+        [MaxLength(20)]   // sets maximum length of edit box control
+        [Required]        // Not handled yet
+        public string Name { get; set; }
+
+        public string Address { get; set; }
+    }
+
 
 #### Presenter
 Create an interface for the new Presenter, which inherits the _IPresenter_ or a an interface derived from it. Use _IWindowPresenter_ if the Presenter can be shown like a window.
+
+For this example, we use the following:
+
+    public interface IEditContactPresenter : IPresenter
+    {
+    }
+
+It doesn't add any custom members to the base interface.
 
 
 Create a Presenter class.
 The simplest way to do so is to subclass one of the provided base classes. Use PresenterWindow if the 
 
 The Presenter class, should have the attribute _PresenterAttribute_ .
+
+    [Presenter]
+    public class EditContactPresenter : PresenterBase<IEditContactView, Contact>, IEditContactPresenter
+    {
+        public EditContactPresenter(IEditContactView view, 
+            [MvpParam] Contact model,
+            IControlBinderFactory binderFactory,
+            IUiController uiController) : base(view, model, binderFactory)
+        {
+            this.UiController = uiController;
+        }
+    }
+
+The _PresenterAttribute_ causes this Presenter to be registered in the DI container for the interface _IEditContactPresenter_ . This is formed by prepending "I" to the class name. If the interface had a different name, it would have to be specified in the _Interface_ property of _PresenterAttribute_ .
+
+The first parameter is the view. Here it is passed to the base class constructor, which handles binding.
+
+The second parameter is the model. The _MvpParamAttribute_ flags this to be provided as a parameter to presenter factory's _Create_ method.
+
+The remaining parameters are injected from the DI container (because the don't have _MvpParamAttribute_ ). The next parameter, _binderFactory_, is passed to the base class constructor (where it is used to bind the controls).
+
+The last parameter is a service used by this class (not needed by the base class), and is stored in a property.
+
 
 #### View
 Create an interface for the new View, which inherits the _IView_ or a an interface derived from it. Use _IWindowView_ if the View is a window (rather than a panel, for example).
@@ -54,6 +101,8 @@ With unmodified WinForms controls in the default configuration, this is done by 
 
 ### Button Container control
 This is a control that contains a collection of buttons, that are automatically populated from the presenter - a panel with a horizontal strip or a vertical stack of buttons.
+
+Note: The _ButtonsLayout_ property doesn't work yet.
 
 e.g. This following creates two buttons in a ButtonContainer control whose _Filter_ property is "RightPanel":
 
