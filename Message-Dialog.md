@@ -2,8 +2,8 @@ The framework provides an interface, _IMessageDialogService_ , for displaying a 
 
 These messages can have additional details, such as a type and category, which can affect the appearance of messages, and diagnostic or low-level details, which may be hidden from the user until they request them. The handling of these details depends on the user interface implementation. The current WinForms implementation ignores them.
 
-The framework supports adding loggers and interceptors. Loggers are given details of all messages shown and the user's responses (so that they can log them).
-Interceptors can modify or suppress messages (based on an ID provided when showing them). This enables having a central configuration of which messages (confirmation messages and warnings, etc.) are shown and which are suppressed. This can simplify the code by removing the code to look up configuration settings and conditionally suppress dialogs.
+The framework supports adding interceptors and loggers. Loggers are given details of all messages shown and the user's responses (so that they can log them), after the user responds to the dialog.
+Interceptors are fired before showing the dialog, and can modify or suppress messages (based on an ID provided when showing them). This enables having a central configuration of which messages (confirmation messages and warnings, etc.) are shown and which are suppressed. This can simplify the code by removing the code to look up configuration settings and conditionally suppress dialogs.
 
 
     /// <summary>
